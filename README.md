@@ -2,6 +2,8 @@
 
 AI 서버와 간편하게 통신할 수 있는 Spring Boot 라이브러리입니다.
 
+🌐 [웹사이트](https://cassiiopeia.github.io/SUH-AIder/) · 📚 [문서](docs) · 📝 [버전 기록](CHANGELOG.md)
+
 <!-- AUTO-VERSION-SECTION: DO NOT EDIT MANUALLY -->
 <!-- 이 섹션은 .github/workflows/PROJECT-README-VERSION-UPDATE.yaml에 의해 자동으로 업데이트됩니다 -->
 <!-- 수정하지마세요 자동으로 동기화 됩니다 -->
