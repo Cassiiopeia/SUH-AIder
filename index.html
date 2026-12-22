@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUH-AIder: Spring에서 AI 서버 호출을 메서드 한 줄로</title>
+<meta name="description" content="텍스트 생성, 스트리밍, JSON 응답, 임베딩, 대화, Function Calling, 모델 관리를 SuhAiderEngine 하나로 부르는 Spring Boot 라이브러리">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SUH-AIder: Spring에서 AI 서버 호출을 메서드 한 줄로">
+<meta property="og:description" content="텍스트 생성, 스트리밍, JSON 응답, 임베딩, 대화, Function Calling, 모델 관리를 SuhAiderEngine 하나로 부르는 Spring Boot 라이브러리">
+<link rel="alternate" hreflang="ko" href="https://cassiiopeia.github.io/SUH-AIder/">
+<link rel="icon" href="img/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="img/manrope-latin.woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>:root{--accent:#6d3fd6;--accent-deep:#5329b4;--tint:#eee7fc;--ring:#e0d3fa}</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">SUH-AIder</a>
+  <nav aria-label="페이지 안 이동"><a href="#features">특징</a><a href="#start">시작하기</a><a href="#api">기능 목록</a><a href="#faq">질문</a><a href="https://github.com/Cassiiopeia/SUH-AIder/tree/main/docs">문서 <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="다른 페이지"><a class="pill" href="https://github.com/Cassiiopeia/SUH-AIder">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="pitch">
+      <p class="tag">Spring Boot AI 서버 통신 라이브러리</p>
+      <h1>AI 서버 호출을<br><em>한 줄로<svg viewBox="0 0 253 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17Q128 -3 248 10Q173 9 123 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/></svg></em> 끝냅니다</h1>
+      <p class="lead"><code>SuhAiderEngine</code>을 주입하면 텍스트 생성, 스트리밍, JSON 응답, 임베딩, 대화, Function Calling까지 메서드 하나로 부릅니다. 설정은 <code>application.yml</code> 몇 줄이면 되고, 나머지는 Spring Boot 자동 설정이 맡습니다.</p>
+      <div class="actions"><a class="pill" href="#start">바로 붙이기 <span aria-hidden="true">↓</span></a><a href="https://github.com/Cassiiopeia/SUH-AIder/tree/main/docs">가이드 문서 보기 <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="stage"><div class="tape"></div><figure class="win paper"><figcaption><i></i><i></i><i></i><span>MyService.java</span></figcaption><pre><code><span class="mu">// 주입하고, 부르면 끝</span>
+<span class="ac">private final</span> SuhAiderEngine suhAiderEngine;
+ 
+String answer = suhAiderEngine.<span class="ac">generate</span>(
+    "gemma3:4b", "Hello, AI!");</code></pre></figure><figure class="win ink"><figcaption><i></i><i></i><i></i><span>application.yml</span></figcaption><pre><code>suh:
+  aider:
+    base-url: <span class="ok">https://ai.suhsaechan.kr</span>
+    security:
+      api-key: <span class="warn">${AI_API_KEY}</span>
+<span class="mu"># 로컬 Ollama: http://localhost:11434</span></code></pre></figure><svg class="sparks" aria-hidden="true" viewBox="0 0 88 96"><path fill="#ffca32" stroke="#171722" stroke-width="3" d="M38 5Q41 39 71 44Q39 49 35 83Q31 49 4 44Q34 39 38 5Z"/><path fill="var(--accent)" d="M71 60Q73 75 88 77Q74 80 71 95Q68 80 54 77Q69 74 71 60Z"/></svg><svg class="rays" aria-hidden="true" viewBox="0 0 82 68"><path d="m10 38 4-31m12 34L51 9M40 54l35-8" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/></svg></div>
+  </section>
+  <section class="say"><div class="wrap quote"><span class="badge" aria-hidden="true">A</span><blockquote>HTTP 요청과 JSON 파싱을 매번 직접 짜는 대신, 빈 하나를 주입해서 메서드로 부릅니다.</blockquote></div></section>
+  <section id="features" class="wrap">
+    <div class="intro"><h2>필요한 AI 기능을 메서드 하나씩</h2><p class="lead">생성, 스트리밍, 구조화된 응답, 임베딩, 대화, 의도 분류, 모델 관리까지 같은 엔진에서 부릅니다.</p></div>
+    <div class="cards"><article class="card"><b aria-hidden="true">01</b><h3>자동 설정</h3><p>의존성을 넣고 <code>suh.aider.base-url</code>만 적으면 <code>SuhAiderEngine</code> 빈이 생깁니다. 필요 없으면 <code>enabled: false</code>로 끕니다.</p></article><article class="card"><b aria-hidden="true">02</b><h3>실시간 스트리밍</h3><p><code>generateStream</code>, <code>chatStream</code>으로 토큰이 생길 때마다 받습니다. SSE로 그대로 내보낼 수 있고, v2.0부터는 스트리밍에서도 JSON Schema가 동작합니다.</p></article><article class="card"><b aria-hidden="true">03</b><h3>JSON 응답 강제</h3><p><code>JsonSchema.of("name", "string", "age", "integer")</code>처럼 스키마를 주면 Ollama 네이티브 <code>format</code>으로 구조화된 JSON을 받습니다.</p></article><article class="card"><b aria-hidden="true">04</b><h3>임베딩과 청킹</h3><p><code>embed</code>로 텍스트를 벡터로 바꾸고, 긴 글은 <code>embedWithChunking</code>이 고정 크기, 문장, 단락 단위로 나눠 임베딩합니다. RAG와 유사도 검색에 씁니다.</p></article><article class="card"><b aria-hidden="true">05</b><h3>대화와 Function Calling</h3><p><code>chat</code>은 이전 메시지를 함께 넘겨 맥락을 유지하고, <code>functionCall</code>은 FunctionGemma 같은 모델로 Tool 하나를 골라 의도를 분류합니다.</p></article><article class="card"><b aria-hidden="true">06</b><h3>모델 관리와 예외</h3><p><code>pullModelStream</code>으로 진행률을 보며 모델을 받고 취소합니다. 다운로드와 스트리밍은 전용 스레드풀에서 돌고, 실패는 <code>SuhAiderException</code>의 에러 코드로 구분합니다.</p></article></div>
+  </section>
+  <section id="start">
+    <div class="wrap chapter">
+      <div><h2>세 단계로 붙이기</h2><p class="lead">최신 버전은 <a href="https://github.com/Cassiiopeia/SUH-AIder#readme">README 맨 위 최신 버전</a>과 <a href="https://github.com/Cassiiopeia/SUH-AIder/blob/main/CHANGELOG.md">버전 기록</a>에서 확인하세요. v1.x에서 올린다면 <a href="https://github.com/Cassiiopeia/SUH-AIder/blob/main/docs/MIGRATION-v2.md">v2.0 마이그레이션 가이드</a>를 먼저 읽어 주세요.</p></div>
+      <ol><li><h3>의존성을 추가합니다</h3><p><code>x.x.x</code>는 README 맨 위의 최신 버전으로 바꿔 주세요.</p><div class="switch" role="group" aria-label="형식 고르기"><label><input type="radio" name="tab0" value="0" checked><span>Gradle</span></label><label><input type="radio" name="tab0" value="1"><span>Maven</span></label></div><div class="command"><code data-tab="0">dependencies {
+    implementation &#x27;kr.suhsaechan:suh-aider:x.x.x&#x27;
+}</code><code data-tab="1">&lt;dependency&gt;
+  &lt;groupId&gt;kr.suhsaechan&lt;/groupId&gt;
+  &lt;artifactId&gt;suh-aider&lt;/artifactId&gt;
+  &lt;version&gt;x.x.x&lt;/version&gt;
+&lt;/dependency&gt;</code><button type="button" hidden>복사</button></div><small role="status"></small></li><li><h3>서버 주소와 키를 적습니다</h3><p>API 키는 환경변수로 넣는 것을 권장합니다. 인증이 없는 로컬 Ollama라면 <code>security</code>는 빼도 됩니다.</p><div class="switch" role="group" aria-label="형식 고르기"><label><input type="radio" name="tab1" value="0" checked><span>application.yml</span></label><label><input type="radio" name="tab1" value="1"><span>로컬 Ollama</span></label></div><div class="command"><code data-tab="0">suh:
+  aider:
+    base-url: https://ai.suhsaechan.kr
+    security:
+      api-key: ${AI_API_KEY}</code><code data-tab="1">suh:
+  aider:
+    base-url: http://localhost:11434</code><button type="button" hidden>복사</button></div><small role="status"></small></li><li><h3>주입해서 부릅니다</h3><p>생성자 주입으로 받고 원하는 메서드를 부르면 됩니다.</p><div class="command"><code data-tab="0">@Service
+@RequiredArgsConstructor
+public class MyService {
+    private final SuhAiderEngine suhAiderEngine;
+
+    public String ask(String prompt) {
+        return suhAiderEngine.generate(&quot;gemma3:4b&quot;, prompt);
+    }
+}</code><button type="button" hidden>복사</button></div><small role="status"></small></li></ol>
+    </div>
+  </section>
+  <section id="api" class="wrap chapter"><div><h2>할 수 있는 일</h2><p class="lead">모든 기능은 <code>SuhAiderEngine</code>의 메서드로 부릅니다. 대부분 동기, 비동기, 스트리밍 형태를 함께 제공합니다.</p></div><div><table><thead><tr><th scope="col">기능</th><th scope="col">메서드</th></tr></thead><tbody><tr><th scope="row">서버 상태 확인</th><td><span class="ac"><code>isHealthy()</code></span></td></tr><tr><th scope="row">모델 목록 조회</th><td><span class="ac"><code>getModels()</code></span></td></tr><tr><th scope="row">텍스트 생성</th><td><span class="ac"><code>generate()</code></span></td></tr><tr><th scope="row">스트리밍 응답</th><td><span class="ac"><code>generateStream()</code></span></td></tr><tr><th scope="row">대화형 Chat</th><td><span class="ac"><code>chat()</code></span></td></tr><tr><th scope="row">Function Calling</th><td><span class="ac"><code>functionCall()</code></span></td></tr><tr><th scope="row">임베딩, 청킹</th><td><span class="ac"><code>embedWithChunking()</code></span></td></tr><tr><th scope="row">모델 다운로드, 삭제</th><td><span class="ac"><code>pullModel()</code></span></td></tr></tbody></table><p class="reads">전체 메서드와 DTO, 에러 코드는 README의 <a href="https://github.com/Cassiiopeia/SUH-AIder#api-레퍼런스">API 레퍼런스</a>에 있습니다.</p></div></section>
+  <section class="wrap chapter" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <div><details><summary>로컬 Ollama 서버에도 붙일 수 있나요?</summary><p><code>base-url</code>을 <code>http://localhost:11434</code>로 바꾸면 됩니다. 기본값은 <code>https://ai.suhsaechan.kr</code>입니다.</p></details><details><summary>인증 헤더 형식을 바꿀 수 있나요?</summary><p><code>security.header-name</code>과 <code>header-value-format</code>으로 바꿉니다. 기본은 <code>X-API-Key</code> 헤더에 키 값 그대로이고, <code>header-name: Authorization</code>, <code>header-value-format: "Bearer {value}"</code>로 쓰면 Bearer 토큰이 됩니다. <code>api-key</code>를 비우면 헤더를 붙이지 않습니다.</p></details><details><summary>응답이 오래 걸려 타임아웃이 나요.</summary><p><code>read-timeout</code> 기본값은 120초입니다. 큰 모델이나 긴 응답이라면 늘려 주세요. 동기 <code>pullModel()</code>의 최대 대기 시간은 <code>pull.timeout</code>(기본 60분)으로 정합니다.</p></details><details><summary>v1.x 코드를 그대로 써도 되나요?</summary><p>호출 문법은 대부분 그대로지만 <code>PullCallback.onError</code> 제거, 에러 코드 정리처럼 고칠 곳이 조금 있습니다. <a href="https://github.com/Cassiiopeia/SUH-AIder/blob/main/docs/MIGRATION-v2.md">v2.0 마이그레이션 가이드</a>에 정리했어요.</p></details><details><summary>무엇이 필요한가요?</summary><p>README 기준으로 Java 21 이상, Spring Boot 3.5.7, 그리고 실행 중인 AI 서버가 필요합니다.</p></details><details><summary>문서는 어디에 있나요?</summary><p><a href="https://github.com/Cassiiopeia/SUH-AIder/blob/main/docs/STREAMING_GUIDE.md">스트리밍</a>, <a href="https://github.com/Cassiiopeia/SUH-AIder/blob/main/docs/JSON_SCHEMA_GUIDE.md">JSON Schema</a>, <a href="https://github.com/Cassiiopeia/SUH-AIder/blob/main/docs/EMBEDDING_GUIDE.md">임베딩과 청킹</a>, <a href="https://github.com/Cassiiopeia/SUH-AIder/blob/main/docs/FUNCTION_CALLING_GUIDE.md">Function Calling</a>, <a href="https://github.com/Cassiiopeia/SUH-AIder/blob/main/docs/MODEL_MANAGEMENT_GUIDE.md">모델 관리</a> 가이드가 저장소의 <code>docs</code> 폴더에 있습니다.</p></details></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">SUH-AIder</a>
+    <a href="https://github.com/Cassiiopeia/SUH-AIder">소스</a><a href="https://github.com/Cassiiopeia/SUH-AIder/tree/main/docs">문서</a><a href="https://github.com/Cassiiopeia/SUH-AIder/blob/main/CHANGELOG.md">버전 기록</a><a href="https://github.com/Cassiiopeia/SUH-AIder/issues">이슈</a>
+    <a href="#top">맨 위로 ↑</a>
+    <small>MIT License. 만든 사람 @Cassiiopeia.</small>
+  </div>
+</footer>
+<script>
+  // 고른 탭의 명령만 보이고, 복사도 보이는 그 명령만 한다.
+  for (const step of document.querySelectorAll('#start li')) {
+    const button = step.querySelector('.command button');
+    if (!button) continue;
+    const status = step.querySelector('[role=status]');
+    const visible = () => {
+      const picked = step.querySelector('input:checked');
+      return step.querySelector(`code[data-tab="${picked ? picked.value : 0}"]`);
+    };
+    const show = () => step.querySelectorAll('.command code').forEach(code => code.hidden = code !== visible());
+    show();
+    step.addEventListener('change', () => { show(); status.textContent = ''; });
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(visible().innerText); status.textContent = "복사했어요."; }
+      catch { status.textContent = "복사하지 못했어요. 직접 선택해 주세요."; }
+    });
+  }
+  // 글은 숨기지 않고, 카드가 처음 보일 때만 살짝 내려앉는다.
+  if ('IntersectionObserver' in window) {
+    const land = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('land'); land.unobserve(entry.target); }
+    }, {threshold: 0.25});
+    document.querySelectorAll('.quote, .card').forEach(item => land.observe(item));
+  }
+</script>
+</body>
+</html>
