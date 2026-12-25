@@ -346,6 +346,8 @@ jobs:
 
       - name: Version update summary
         if: always()
+        env:
+          BRANCH_REF: ${{ github.ref_name }}
         run: |
           echo ""
           echo "🎉 Version update workflow done"
