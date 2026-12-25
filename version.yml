@@ -47,4 +47,5 @@ metadata:
   integration_date: "2025-12-24"
   template:
     options:
+      deploy_trigger_branch: "deploy"   # branch whose push runs the deploy workflows (missing = the default branch)
       semver_auto: false
