@@ -49,3 +49,12 @@ metadata:
     options:
       deploy_trigger_branch: "deploy"   # branch whose push runs the deploy workflows (missing = the default branch)
       semver_auto: false
+
+deploy:                          # 마법사가 기억하는 배포 설정 (비민감 / 직접 수정 가능)
+  spring:
+    PROJECT_NAME: "SUH-AIder"
+    JAVA_VERSION: "21"
+    VOLUME_HOST_PATH: "/volume1/projects/SUH-AIder"
+    SSH_AUTH_METHOD: "password"
+    VOLUME_CONTAINER_PATH: "/mnt/SUH-AIder"
+    DEPLOY_PORT: "8080"
