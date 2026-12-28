@@ -1,7 +1,26 @@
 # Changelog
 
-**현재 버전:** 1.1.2  
-**마지막 업데이트:** 2025-12-28T17:15:17Z  
+**현재 버전:** 2.0.4  
+**마지막 업데이트:** 2026-12-28T00:21:45Z  
+
+---
+
+## [2.0.4] - 2026-12-28
+
+**PR:** #45  
+
+**버그 수정**
+- 지금의 Ollama가 보내는 상태로도 isDownloading이 true가 되게 고침
+- main 병합 때 되돌아간 version.yml 버전 값을 main 값으로 맞춤
+- pass branch, user and other event values through env, one author condition for comment jobs
+
+**기타**
+- 릴리스 노트 자체 구역과 최신 워크플로 반영
+- projectops 템플릿 4.208.6으로 다시 맞춤
+- projectops 최신 템플릿(4.208.4)으로 올림
+- design: 제목 손글씨 밑줄이 다음 줄과 겹치지 않게 다듬기
+- design: 소개 페이지 QA 수정 (단계 설명 속 코드 표시, 페이지 안 이동 화살표, 제목 밑줄 간격)
+- GitHub Pages 소개 페이지 만들기 : design : site/ 소개 페이지와 gh-pages 배포 워크플로 추가, README에 웹사이트 링크
 
 ---
 

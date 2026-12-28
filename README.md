@@ -2,10 +2,12 @@
 
 AI 서버와 간편하게 통신할 수 있는 Spring Boot 라이브러리입니다.
 
+🌐 [웹사이트](https://cassiiopeia.github.io/SUH-AIder/) · 📚 [문서](docs) · 📝 [버전 기록](CHANGELOG.md)
+
 <!-- AUTO-VERSION-SECTION: DO NOT EDIT MANUALLY -->
 <!-- 이 섹션은 .github/workflows/PROJECT-README-VERSION-UPDATE.yaml에 의해 자동으로 업데이트됩니다 -->
 <!-- 수정하지마세요 자동으로 동기화 됩니다 -->
-## 최신 버전 : v2.0.1 (2026-07-26)
+## 최신 버전 : v2.0.2 (2026-07-26)
 
 [전체 버전 기록 보기](CHANGELOG.md)
 <!-- END-AUTO-VERSION-SECTION -->
@@ -1362,7 +1364,7 @@ FunctionTool.builder()
 #### `PullProgress`
 | 필드 | 타입 | 설명 |
 |------|------|------|
-| `status` | `String` | 현재 상태 (pulling manifest, downloading, verifying 등) |
+| `status` | `String` | 현재 상태 (pulling manifest, pulling f00c1234abcd, verifying 등) |
 | `digest` | `String` | 다운로드 중인 레이어 다이제스트 |
 | `completed` | `long` | 완료된 바이트 수 |
 | `total` | `long` | 전체 바이트 수 |
@@ -1462,6 +1464,10 @@ AI 서버에서 제공하는 모델 예시:
 이슈 및 풀 리퀘스트는 언제나 환영합니다!
 
 ---
+
+## 릴리스
+
+`deploy` 브랜치에 직접 merge/push하지 말고 `main` → `deploy` PR로 릴리스합니다. 직접 합치면 새 버전이 게시되지 않을 수 있습니다.
 
 ## 라이선스
 

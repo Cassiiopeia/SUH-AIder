@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
  * <p>응답 예제:</p>
  * <pre>
  * {"status":"pulling manifest"}
- * {"status":"downloading f00c...","digest":"sha256:f00c...","total":987654321,"completed":12345678}
+ * {"status":"pulling f00c1234abcd","digest":"sha256:f00c...","total":987654321,"completed":12345678}
  * {"status":"verifying sha256 digest"}
  * {"status":"success"}
  * </pre>
@@ -26,7 +26,7 @@ public class PullProgress {
 
     /**
      * 현재 상태
-     * 예: "pulling manifest", "downloading", "verifying sha256 digest", "success"
+     * 예: "pulling manifest", "pulling f00c1234abcd", "verifying sha256 digest", "success"
      */
     private String status;
 
@@ -76,10 +76,13 @@ public class PullProgress {
     /**
      * 다운로드 중인지 확인
      *
-     * @return status가 downloading을 포함하면 true
+     * <p>Ollama는 레이어를 받을 때 status를 "pulling f00c1234abcd"로 보내며 전체 크기를 함께 준다.
+     * "downloading"은 예전 서버의 표현이라 함께 인정한다.</p>
+     *
+     * @return 레이어를 받는 중이면 true
      */
     public boolean isDownloading() {
-        return status != null && status.toLowerCase().contains("download");
+        return total > 0 || (status != null && status.toLowerCase().contains("download"));
     }
 
     /**
