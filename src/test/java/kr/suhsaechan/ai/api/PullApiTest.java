@@ -56,7 +56,7 @@ class PullApiTest extends MockOllamaTest {
     void reportsProgressAndCompletesOnce() throws Exception {
         enqueueNdjson(
                 "{\"status\":\"pulling manifest\"}",
-                "{\"status\":\"downloading\",\"completed\":50,\"total\":100}",
+                "{\"status\":\"pulling f00c1234abcd\",\"digest\":\"sha256:f00c\",\"completed\":50,\"total\":100}",
                 "{\"status\":\"success\"}");
 
         Recorder recorder = new Recorder();
@@ -67,6 +67,9 @@ class PullApiTest extends MockOllamaTest {
         assertTrue(recorder.result.get().isSuccess());
         assertEquals(3, recorder.progresses.size());
         assertEquals(50.0, recorder.progresses.get(1).getPercent());
+        assertFalse(recorder.progresses.get(0).isDownloading(), "목록만 받는 단계는 다운로드 중이 아니다");
+        assertTrue(recorder.progresses.get(1).isDownloading(), "레이어를 받는 중이어야 한다");
+        assertFalse(recorder.progresses.get(2).isDownloading());
     }
 
     @Test
