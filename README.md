@@ -1364,7 +1364,7 @@ FunctionTool.builder()
 #### `PullProgress`
 | 필드 | 타입 | 설명 |
 |------|------|------|
-| `status` | `String` | 현재 상태 (pulling manifest, downloading, verifying 등) |
+| `status` | `String` | 현재 상태 (pulling manifest, pulling f00c1234abcd, verifying 등) |
 | `digest` | `String` | 다운로드 중인 레이어 다이제스트 |
 | `completed` | `long` | 완료된 바이트 수 |
 | `total` | `long` | 전체 바이트 수 |
