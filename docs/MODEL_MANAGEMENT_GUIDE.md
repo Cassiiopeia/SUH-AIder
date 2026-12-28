@@ -427,7 +427,7 @@ modelList.parallelStream().forEach(model -> {
 
 | 필드 | 타입 | 설명 |
 |------|------|------|
-| `status` | String | 현재 상태 ("pulling manifest", "downloading", "success" 등) |
+| `status` | String | 현재 상태 ("pulling manifest", "pulling f00c1234abcd", "success" 등) |
 | `digest` | String | 다운로드 중인 레이어 해시 |
 | `completed` | long | 완료된 바이트 수 |
 | `total` | long | 전체 바이트 수 |
@@ -436,7 +436,7 @@ modelList.parallelStream().forEach(model -> {
 |--------|------|------|
 | `getPercent()` | double | 진행률 (0.0 ~ 100.0) |
 | `getFormattedProgress()` | String | "1.2 GB / 4.0 GB (30.0%)" |
-| `isDownloading()` | boolean | 다운로드 중인지 |
+| `isDownloading()` | boolean | 레이어를 받는 중인지 (전체 크기가 함께 온 진행 상태) |
 | `isSuccess()` | boolean | 성공 상태인지 |
 
 ### PullResult
