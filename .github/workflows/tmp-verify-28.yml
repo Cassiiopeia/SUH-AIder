@@ -1,0 +1,28 @@
+name: tmp verify 28 (real Ollama)
+on:
+  push:
+    branches: [tmp/verify-28-real-ollama]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      ollama:
+        image: ollama/ollama:latest
+        ports: ["11434:11434"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { java-version: '17', distribution: temurin }
+      - run: for i in $(seq 30); do curl -fs http://localhost:11434/api/version && break; sleep 2; done
+      - run: chmod +x gradlew && ./gradlew integrationTest --tests '*Issue28VerifyTest' -i
+      - run: |
+          python3 - <<'P'
+          import glob,re
+          for f in glob.glob('build/test-results/integrationTest/*.xml'):
+              s=open(f).read(); print(re.search('<testsuite [^>]*>',s).group(0))
+              print('\n'.join(re.findall('<testcase [^>]*>',s))); print('\n'.join(l for l in s.splitlines() if '[#28]' in l))
+          P
+        if: always()
